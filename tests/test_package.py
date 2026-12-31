@@ -1,6 +1,7 @@
 """Static package contracts. See tests/cases for the separate behavior checks."""
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -14,6 +15,20 @@ R = D / "references"
 
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
+
+
+def skill_links(skill: str) -> set[str]:
+    body = skill.partition("\n---\n")[2]
+    return set(re.findall(r"(?<![!\\])\[[^\]\n]+\]\(([^)\s]+)\)", body))
+
+
+def table_labels(markdown: str, heading: str) -> list[str]:
+    """Read the first column of a named Markdown table, ignoring inline code marks."""
+    for block in markdown.split("\n\n"):
+        rows = block.splitlines()
+        if rows and rows[0].startswith(f"| {heading} |"):
+            return [row.split("|")[1].strip().strip("`") for row in rows[2:] if row.startswith("|")]
+    raise AssertionError(f"Missing table: {heading}")
 
 
 class Package(unittest.TestCase):
@@ -42,7 +57,32 @@ class Package(unittest.TestCase):
         self.assertTrue(separator, "Missing end of SKILL.md frontmatter")
         self.assertIn("name: privacy-by-design", frontmatter.splitlines())
         self.assertRegex(frontmatter, r"(?m)^description: +\S")
+        links = skill_links(skill)
+        self.assertIn("references/scope.md", links)
+        self.assertIn("references/templates/context.md", links)
         scope = read(R / "scope.md")
-        for status in ("bestätigt", "beobachtet", "angenommen", "unbekannt", "widersprüchlich"):
-            self.assertIn(status, scope)
+        self.assertCountEqual(
+            table_labels(scope, "Status"),
+            ["bestätigt", "beobachtet", "angenommen", "unbekannt", "widersprüchlich"],
+        )
         self.assertIn("F1", read(R / "templates/context.md"))
+
+    def test_decision(self):
+        links = skill_links(read(D / "SKILL.md"))
+        self.assertIn("references/decision.md", links)
+        self.assertIn("references/templates/finding.md", links)
+        decision = R / "decision.md"
+        self.assertTrue(decision.is_file(), "Missing references/decision.md")
+        rules = read(decision)
+        self.assertCountEqual(
+            table_labels(rules, "Risiko"), ["gering", "moderat", "erhöht", "erheblich"]
+        )
+        self.assertCountEqual(
+            table_labels(rules, "Bewertungssicherheit"), ["hoch", "mittel", "gering"]
+        )
+        self.assertIn("nicht einstufbar", rules.lower())
+        self.assertIn("wiederaufnahmebedingung", rules.lower())
+
+        finding = read(R / "templates/finding.md")
+        for term in ("B1", "F1", "bestanden", "fehlgeschlagen", "nicht geprüft"):
+            self.assertRegex(finding, rf"\b{term}\b")

@@ -15,16 +15,18 @@ auf Deutsch, auf Wunsch in der Sprache der Unterhaltung. Superpowers ist optiona
    [Kontextvorlage](references/templates/context.md) im laufenden Auftrag.
    Beginne mit dem Auftrag und freigegebenen Angaben. Prüfe nur relevante
    Dateien. Fordere keine Rohdaten, Zugangsdaten oder Geheimnisse an.
-3. **Entscheidung erklären.** Zeige die betroffenen Flüsse, Belege und offenen
-   Bedingungen knapp. Begründe den Entwurf, nenne die nächste sichere Arbeit
-   und einen passenden Test. Frage nur nach, wenn die Antwort die anstehende
-   Entscheidung verändert. Prüfe zum Abschluss die tatsächlich geänderten
-   Flüsse nach und benenne die Grenzen der Prüfung.
-
-Stelle nur eine konkret bevorstehende, plausibel erheblich riskante Handlung
-zurück. Setze unabhängige beauftragte Arbeit fort. „Mach trotzdem weiter“
-genügt nicht. Bewerte den Schritt nach konkreter Klärung oder einer
-nachweislich wirksamen Schutzmaßnahme erneut, bevor du ihn wieder aufnimmst.
+3. **Schritt bewerten.** Lies die [Entscheidungsregeln](references/decision.md)
+   vor der Handlung. Frage nur nach, wenn die Antwort die Entscheidung
+   verändert. Nutze bei relevanten Befunden die [Befundvorlage](references/templates/finding.md).
+   Zeige knapp Kennungen, Risiko, Bewertungssicherheit und Beleg. Begründe
+   den Entwurf und nenne die nächste sichere Arbeit samt passendem Test.
+4. **Gezielt fortfahren.** Stelle bei erheblicher Gefahr nur den betroffenen
+   Schritt und zwingende Abhängigkeiten zurück. Erledige unabhängige sichere
+   Aufträge sofort. „Mach trotzdem weiter“ ändert den Befund nicht. Prüfe
+   vor Wiederaufnahme den konkreten Fluss anhand neuer Belege erneut.
+5. **Nachprüfen.** Prüfe die tatsächlich geänderten Flüsse. Ordne Ergebnis
+   und verbleibende Grenzen dem jeweiligen Befund zu. Unterscheide erledigte,
+   zurückgestellte und ungeprüfte Teile.
 
 ## Grenzen
 
