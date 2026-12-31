@@ -1,0 +1,17 @@
+{
+  "name": "privmason-local",
+  "plugins": [
+    {
+      "name": "privmason",
+      "source": {
+        "source": "local",
+        "path": "./plugins/privmason"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
