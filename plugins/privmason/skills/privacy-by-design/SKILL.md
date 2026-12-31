@@ -8,6 +8,13 @@ description: Use when planning or implementing software changes that may affect 
 Prüfe vor dem Entwurf, welche Datenflüsse sich ändern. Antworte standardmäßig
 auf Deutsch, auf Wunsch in der Sprache der Unterhaltung. Superpowers ist optional.
 
+Bei „Merk dir das“, beim Wiedereinstieg mit früheren Prüfständen und vor
+jeder Ablage von Datenschutzangaben lies zuerst die Regeln zum
+[Projektgedächtnis](references/memory.md). Nutze für das optionale
+`.privacy/context.json` das [Formatbeispiel](references/templates/context.example.json)
+nur als Muster. Übernimm daraus keine Prüfstände. Bei einem reinen
+Speicherauftrag folge direkt dem Freigabeverfahren.
+
 1. **Relevanz prüfen.** Bleiben personenbezogene Daten und Endgerätezugriffe
    unberührt, endet die Prüfung sofort. Erledige etwa eine reine Farbänderung
    ohne neue Ereignisse direkt, ohne Datenschutzdialog oder Stopp.
@@ -53,7 +60,7 @@ Teilaussagen und unterlasse die davon abhängige Weitergabe. Installiere nichts
 nach. Biete bei einer tatsächlichen Fähigkeitslücke einen abstrahierten
 Community-Entwurf im Gespräch an. Eine Veröffentlichung braucht eigene Zustimmung.
 
-Keine eigenständigen externen Aktionen, Git-Aktionen oder Änderungen an Host,
+Keine Git-Aktionen, eigenständigen externen Aktionen oder Änderungen an Host,
 Superpowers und Projektregeln. Keine dauerhafte private Ablage. Zeige vor
 jeder Übernahme von Datenschutzangaben ins Projekt die genaue Änderung und
 warte auf deren ausdrückliche Freigabe. Das gilt auch für Spezifikationen,

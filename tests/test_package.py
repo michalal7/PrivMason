@@ -115,3 +115,26 @@ class Package(unittest.TestCase):
         deletion_test = read(R / "technology/storage.md").partition("**Test und Nachweis.**")[2]
         for term in ("Replikat", "fehlgeschlagen", "nicht geprüft"):
             self.assertIn(term, deletion_test)
+
+    def test_memory(self):
+        def unique_object(pairs):
+            obj = dict(pairs)
+            self.assertEqual(len(obj), len(pairs), "Duplicate JSON key")
+            return obj
+
+        example = R / "templates/context.example.json"
+        self.assertTrue(example.is_file(), "Missing templates/context.example.json")
+        data = json.loads(read(example), object_pairs_hook=unique_object)
+        self.assertEqual(data, {
+            "schema": 1, "jurisdictions": ["DE", "EU"], "coverage": "partial",
+            "requirements": [
+                {"id": "R1", "control": "minimize-outbound", "state": "open"},
+                {"id": "R2", "control": "verify-erasure", "state": "tested"},
+            ],
+        })
+        self.assertIs(type(data["schema"]), int)  # true and 1.0 also compare equal to 1
+
+        links = skill_links(read(D / "SKILL.md"))
+        self.assertIn("references/memory.md", links)
+        self.assertIn("references/templates/context.example.json", links)
+        self.assertIn(".privacy/context.json", read(R / "memory.md"))
