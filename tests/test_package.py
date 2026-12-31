@@ -17,9 +17,12 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def skill_links(skill: str) -> set[str]:
-    body = skill.partition("\n---\n")[2]
+def markdown_links(body: str) -> set[str]:
     return set(re.findall(r"(?<![!\\])\[[^\]\n]+\]\(([^)\s]+)\)", body))
+
+
+def skill_links(skill: str) -> set[str]:
+    return markdown_links(skill.partition("\n---\n")[2])
 
 
 def table_labels(markdown: str, heading: str) -> list[str]:
@@ -138,3 +141,32 @@ class Package(unittest.TestCase):
         self.assertIn("references/memory.md", links)
         self.assertIn("references/templates/context.example.json", links)
         self.assertIn(".privacy/context.json", read(R / "memory.md"))
+
+    def test_audit(self):
+        audit = S / "privacy-audit"
+        entry = audit / "SKILL.md"
+        self.assertTrue(entry.is_file(), "Missing privacy-audit/SKILL.md")
+        skill = read(entry)
+        self.assertTrue(skill.startswith("---\n"))
+        frontmatter, separator, _ = skill[4:].partition("\n---\n")
+        self.assertTrue(separator, "Missing end of audit frontmatter")
+        self.assertIn("name: privacy-audit", frontmatter.splitlines())
+        self.assertRegex(frontmatter, r"(?m)^description: +\S")
+
+        links = skill_links(skill)
+        self.assertIn("../privacy-by-design/SKILL.md", links)
+        for ref in ("scope", "decision", "evidence", "limitations", "memory"):
+            rel = f"../privacy-by-design/references/{ref}.md"
+            self.assertIn(rel, links)
+            self.assertTrue((audit / rel).is_file(), f"Missing {rel}")
+        self.assertIn("references/limitations.md", skill_links(read(D / "SKILL.md")))
+
+        report = "references/report.md"
+        self.assertIn(report, links)
+        self.assertTrue((audit / report).is_file(), f"Missing {report}")
+        template = read(audit / report)
+        finding = "../../privacy-by-design/references/templates/finding.md"
+        self.assertIn(finding, markdown_links(template))
+        self.assertTrue(((audit / report).parent / finding).is_file(), f"Missing {finding}")
+        for term in ("Umfang", "Umgebung", "Quellen", "Auslassungen", "Nachprüfung"):
+            self.assertRegex(template, rf"\b{term}\b")

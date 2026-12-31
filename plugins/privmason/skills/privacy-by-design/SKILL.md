@@ -8,6 +8,11 @@ description: Use when planning or implementing software changes that may affect 
 Prüfe vor dem Entwurf, welche Datenflüsse sich ändern. Antworte standardmäßig
 auf Deutsch, auf Wunsch in der Sprache der Unterhaltung. Superpowers ist optional.
 
+Bei einem ausdrücklichen Datenschutzprüfauftrag beginnt `privacy-audit`
+lesend. Übernimm nach dem Audit nur ausdrücklich beauftragte Korrekturen.
+Nutze dafür den aktuellen Kontext und die bestehenden B- und F-Kennungen,
+prüfe die Ergebnisse selbst nach und rufe das Audit nicht erneut auf.
+
 Bei „Merk dir das“, beim Wiedereinstieg mit früheren Prüfständen und vor
 jeder Ablage von Datenschutzangaben lies zuerst die Regeln zum
 [Projektgedächtnis](references/memory.md). Nutze für das optionale
@@ -55,10 +60,14 @@ Speicherauftrag folge direkt dem Freigabeverfahren.
 
 ## Grenzen
 
-Fehlt eine nötige Referenz, benenne die Lücke, beschränke dich auf belastbare
-Teilaussagen und unterlasse die davon abhängige Weitergabe. Installiere nichts
-nach. Biete bei einer tatsächlichen Fähigkeitslücke einen abstrahierten
-Community-Entwurf im Gespräch an. Eine Veröffentlichung braucht eigene Zustimmung.
+Ordne offene Punkte nach den [Bewertungsgrenzen](references/limitations.md)
+ein. Nur bei nachweislich veralteter mitgelieferter Referenz oder
+reproduzierbar fehlender Fähigkeit einen abstrahierten Issue-Entwurf
+anbieten. Eine Veröffentlichung braucht eigene Zustimmung.
+
+Fehlt eine nötige Referenz, benenne die Lücke und ihre Auswirkung.
+Beschränke dich auf belastbare Teilaussagen. Kein Export, keine
+Freigabeaussage und keine Nachinstallation.
 
 Keine Git-Aktionen, eigenständigen externen Aktionen oder Änderungen an Host,
 Superpowers und Projektregeln. Keine dauerhafte private Ablage. Zeige vor
