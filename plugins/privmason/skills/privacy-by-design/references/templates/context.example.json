@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "jurisdictions": ["DE", "EU"],
+  "coverage": "partial",
+  "requirements": [
+    {"id": "R1", "control": "minimize-outbound", "state": "open"},
+    {"id": "R2", "control": "verify-erasure", "state": "tested"}
+  ]
+}
