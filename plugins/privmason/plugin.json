@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "privmason",
+  "version": "0.1.0",
+  "description": "Privacy guidance for software changes involving personal data, device access and cross-border data flows."
+}
