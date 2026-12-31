@@ -15,6 +15,13 @@ auf Deutsch, auf Wunsch in der Sprache der Unterhaltung. Superpowers ist optiona
    [Kontextvorlage](references/templates/context.md) im laufenden Auftrag.
    Beginne mit dem Auftrag und freigegebenen Angaben. Prüfe nur relevante
    Dateien. Fordere keine Rohdaten, Zugangsdaten oder Geheimnisse an.
+   Lies die [Belegregeln](references/evidence.md) und prüfe den
+   [Anwendungsbereich](references/law/eu-scope.md). Kläre den Zielmarkt
+   getrennt von Hosting und Zugriff. Lies je nach Fluss die Regeln für
+   [Deutschland](references/law/de.md), zu
+   [Schutzmaßnahmen](references/law/eu-controls.md) und bei möglichen
+   internationalen Wegen zu [Drittlandübermittlungen](references/law/eu-transfers.md).
+   Weise Lücken der Länderabdeckung und ungeprüfte Aktualität aus.
 3. **Schritt bewerten.** Lies die [Entscheidungsregeln](references/decision.md)
    vor der Handlung. Frage nur nach, wenn die Antwort die Entscheidung
    verändert. Nutze bei relevanten Befunden die [Befundvorlage](references/templates/finding.md).

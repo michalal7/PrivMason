@@ -86,3 +86,15 @@ class Package(unittest.TestCase):
         finding = read(R / "templates/finding.md")
         for term in ("B1", "F1", "bestanden", "fehlgeschlagen", "nicht geprüft"):
             self.assertRegex(finding, rf"\b{term}\b")
+
+    def test_law(self):
+        links = skill_links(read(D / "SKILL.md"))
+        self.assertIn("references/evidence.md", links)
+        for name in ("eu-scope", "eu-controls", "eu-transfers", "de"):
+            self.assertIn(f"references/law/{name}.md", links)
+            self.assertTrue((R / "law" / f"{name}.md").is_file(), f"Missing law/{name}.md")
+            text = read(R / "law" / f"{name}.md")
+            for term in ("Gebiet", "Anwendungsbedingung", "Gegenbeispiel",
+                         "Nachweis", "Alternative", "Test", "Grenzen", "Prüfstand", "https://"):
+                self.assertIn(term, text)
+        self.assertIn("aktuell nicht verifiziert", read(R / "evidence.md"))
