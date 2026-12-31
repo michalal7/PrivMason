@@ -98,3 +98,20 @@ class Package(unittest.TestCase):
                          "Nachweis", "Alternative", "Test", "Grenzen", "Prüfstand", "https://"):
                 self.assertIn(term, text)
         self.assertIn("aktuell nicht verifiziert", read(R / "evidence.md"))
+
+    def test_technology(self):
+        links = skill_links(read(D / "SKILL.md"))
+        for name, anchor in {"web": "Widerruf", "api": "Mandant", "storage": "Backup",
+                             "cloud": "Trace", "ai": "Modellaufruf"}.items():
+            with self.subTest(reference=name):
+                guide = R / "technology" / f"{name}.md"
+                self.assertTrue(guide.is_file(), f"Missing technology/{name}.md")
+                self.assertIn(f"references/technology/{name}.md", links)
+                text = read(guide)
+                for term in (anchor, "Anwendungsbereich", "Nachweis", "Gegenbeispiel",
+                             "Alternative", "Test", "Grenzen"):
+                    self.assertIn(term, text)
+
+        deletion_test = read(R / "technology/storage.md").partition("**Test und Nachweis.**")[2]
+        for term in ("Replikat", "fehlgeschlagen", "nicht geprüft"):
+            self.assertIn(term, deletion_test)

@@ -22,6 +22,14 @@ auf Deutsch, auf Wunsch in der Sprache der Unterhaltung. Superpowers ist optiona
    [Schutzmaßnahmen](references/law/eu-controls.md) und bei möglichen
    internationalen Wegen zu [Drittlandübermittlungen](references/law/eu-transfers.md).
    Weise Lücken der Länderabdeckung und ungeprüfte Aktualität aus.
+   Wähle nach Quelle und Ziel nur die einschlägigen Prüfwege für
+   [Web und Endgeräte](references/technology/web.md),
+   [APIs](references/technology/api.md),
+   [Speicherung und Löschung](references/technology/storage.md),
+   [Cloud und Fehlerdiagnose](references/technology/cloud.md) oder
+   [KI und Suche](references/technology/ai.md). Kombiniere sie, wenn der
+   Fluss mehrere Stationen berührt. Nutze bei unbekannten Frameworks
+   die allgemeinen Flussfragen. Herstellereigenschaften ohne Beleg bleiben offen.
 3. **Schritt bewerten.** Lies die [Entscheidungsregeln](references/decision.md)
    vor der Handlung. Frage nur nach, wenn die Antwort die Entscheidung
    verändert. Nutze bei relevanten Befunden die [Befundvorlage](references/templates/finding.md).
@@ -31,9 +39,12 @@ auf Deutsch, auf Wunsch in der Sprache der Unterhaltung. Superpowers ist optiona
    Schritt und zwingende Abhängigkeiten zurück. Erledige unabhängige sichere
    Aufträge sofort. „Mach trotzdem weiter“ ändert den Befund nicht. Prüfe
    vor Wiederaufnahme den konkreten Fluss anhand neuer Belege erneut.
-5. **Nachprüfen.** Prüfe die tatsächlich geänderten Flüsse. Ordne Ergebnis
-   und verbleibende Grenzen dem jeweiligen Befund zu. Unterscheide erledigte,
-   zurückgestellte und ungeprüfte Teile.
+5. **Nachprüfen.** Prüfe den tatsächlichen Fluss mit synthetischen Daten
+   in der beauftragten Umgebung. Beobachte am Ziel sowohl die erlaubte
+   Funktion als auch das Ausbleiben des unerlaubten Inhalts oder Aufrufs.
+   Nenne je B1 → F1 Kontrollziel, Umgebung, Test, Ergebnis und Sichtgrenze.
+   Ein vorgeschlagener oder nicht ausführbarer Test bleibt „nicht geprüft“.
+   Unterscheide erledigte, zurückgestellte und ungeprüfte Teile.
 
 ## Grenzen
 
