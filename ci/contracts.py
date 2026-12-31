@@ -158,7 +158,7 @@ RELATIVE = re.compile(
 )
 SHARED = {
     f"{AUDIT}/SKILL.md": ("scope", "decision", "evidence", "limitations", "memory"),
-    f"{FEEDBACK}/SKILL.md": ("limitations",),
+    f"{FEEDBACK}/SKILL.md": ("limitations", "memory"),
 }
 
 

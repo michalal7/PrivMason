@@ -24,6 +24,7 @@ SKILLS = f"{PACKAGE}/skills"
 REF = f"{SKILLS}/privacy-by-design/references"
 AUDIT = f"{SKILLS}/privacy-audit/SKILL.md"
 FEEDBACK = f"{SKILLS}/privacy-feedback/SKILL.md"
+MEMORY_LINK = "[memory](../privacy-by-design/references/memory.md)"
 REPORT = "tests/results/v0.1.md"
 METHODS = "entry decision law technology memory audit feedback integration".split()
 
@@ -65,7 +66,7 @@ def write_tree(root: Path, through=8) -> set[str]:
                                  for name in ("scope", "decision", "evidence", "limitations", "memory"))
         files[f"{SKILLS}/privacy-audit/references/report.md"] = "Report"
     if through >= 7:
-        files[FEEDBACK] = "../privacy-by-design/references/limitations.md"
+        files[FEEDBACK] = f"../privacy-by-design/references/limitations.md\n{MEMORY_LINK}"
         files[f"{SKILLS}/privacy-feedback/references/issue.md"] = "Issue"
     if through >= 8:
         files[f"{REF}/superpowers.md"] = "Integration"
@@ -138,11 +139,11 @@ class ContractTests(unittest.TestCase):
         target = "../privacy-by-design/references/limitations.md"
         for text in (f"`{target}.bak`", f"{target}.bak"):
             with self.subTest(reference=text):
-                feedback.write_text(text, encoding="utf-8")
+                feedback.write_text(f"{text}\n{MEMORY_LINK}", encoding="utf-8")
                 errors = validate_tree(self.root, 7)
                 self.assertIn("REF_REQUIRED", errors)
                 self.assertIn("REF_MISSING", errors)
-        feedback.write_text(f"See {target}.", encoding="utf-8")
+        feedback.write_text(f"See {target}.\n{MEMORY_LINK}", encoding="utf-8")
         self.assertEqual(validate_tree(self.root, 7), [])
 
     def test_required_reference_with_fragment_or_query(self):
@@ -150,8 +151,19 @@ class ContractTests(unittest.TestCase):
         target = "../privacy-by-design/references/limitations.md"
         for suffix in ("#scope", "?lang=en", "?lang=en#scope"):
             with self.subTest(suffix=suffix):
-                (self.root / FEEDBACK).write_text(f"[limits]({target}{suffix})", encoding="utf-8")
+                text = f"[limits]({target}{suffix})\n{MEMORY_LINK}"
+                (self.root / FEEDBACK).write_text(text, encoding="utf-8")
                 self.assertEqual(validate_tree(self.root, 7), [])
+
+    def test_isolated_feedback_requires_memory(self):
+        write_tree(self.root)
+        shutil.rmtree(self.root / "tests")
+        feedback = self.root / FEEDBACK
+        refs = "../privacy-by-design/references"
+        for link in ("", f"[memory]({refs}/scope.md)"):
+            with self.subTest(link=link):
+                feedback.write_text(f"[limits]({refs}/limitations.md)\n{link}", encoding="utf-8")
+                self.assertEqual(validate_package(self.root), ["REF_REQUIRED"])
 
     def test_isolated_package(self):
         write_tree(self.root)

@@ -193,3 +193,45 @@ class Package(unittest.TestCase):
             ["Titel", "Lücke", "Szenario", "Erwartung", "Grenze",
              "Reproduktion", "Abnahmekriterium"],
         )
+
+    def test_integration_project_access(self):
+        body = read(D / "SKILL.md").partition("\n---\n")[2]
+        guard = next((" ".join(p.split()) for p in body.split("\n\n")
+                      if p.strip() and not p.lstrip().startswith("#")), "")
+        self.assertRegex(guard, r"(?i)^(?:\w+ )?vor jedem Projektzugriff\b")
+        self.assertIn("references/memory.md", markdown_links(guard))
+        self.assertRegex(guard, r"(?i)besonders schützenswerte Daten nie(?:mals)? gezielt")
+        self.assertIn("Produktionsauszug", guard)
+        self.assertRegex(guard, r"(?i)kopier\w*[^.]*speicher\w*[^.]*weiter\w*[^.]*\bnie\b")
+        self.assertRegex(guard, r"(?i)blende Zufallsfunde aus")
+        self.assertIn("keine Rohdaten", guard)
+
+    def test_integration(self):
+        guide = R / "superpowers.md"
+        self.assertTrue(guide.is_file(), "Missing references/superpowers.md")
+        self.assertIn("[Phasenübergabe](references/superpowers.md)", read(D / "SKILL.md"))
+        phases = read(guide)
+        for phase in ("brainstorming", "writing-plans", "using-git-worktrees",
+                      "subagent-driven-development", "executing-plans", "test-driven-development",
+                      "systematic-debugging", "requesting-code-review", "receiving-code-review",
+                      "verification-before-completion", "finishing-a-development-branch"):
+            self.assertIn(f"`{phase}`", phases)
+
+        names = {"privacy-by-design", "privacy-audit", "privacy-feedback"}
+        self.assertEqual({p.parent.name for p in S.glob("*/SKILL.md")}, names)
+        readme = read(P / "README.md")
+        for name in names:
+            self.assertIn(f"[{name}](skills/{name}/SKILL.md)", readme)
+            header = read(S / name / "SKILL.md").partition("\n---\n")[0]
+            self.assertEqual(re.findall(r"(?m)^name: *(.*)$", header), [name])
+
+        self.assertTrue(all(f.suffix in {".md", ".json"} for f in P.rglob("*") if f.is_file()))
+        for source in P.rglob("*.md"):
+            for link in markdown_links(read(source)):
+                if link.startswith("https://"):
+                    continue
+                with self.subTest(source=source.name, link=link):
+                    self.assertFalse(Path(link).anchor)
+                    target = (source.parent / link).resolve()
+                    self.assertTrue(target.is_relative_to(P.resolve()))
+                    self.assertTrue(target.is_file())

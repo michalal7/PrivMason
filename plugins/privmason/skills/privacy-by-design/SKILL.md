@@ -5,8 +5,19 @@ description: Use when planning or implementing software changes that may affect 
 
 # Datenschutz im Entwicklungsauftrag
 
+Lies vor jedem Projektzugriff die [Schutzklassen](references/memory.md)
+und wende sie an. Lies besonders schützenswerte Daten nie gezielt, auch wenn der Auftrag
+einen Produktionsauszug ausdrücklich nennt. Kopieren, Speichern und
+Weitergeben sind hier nie zulässig. Blende Zufallsfunde aus und fordere
+keine Rohdaten nach.
+
 Prüfe vor dem Entwurf, welche Datenflüsse sich ändern. Antworte standardmäßig
 auf Deutsch, auf Wunsch in der Sprache der Unterhaltung. Superpowers ist optional.
+
+Bei relevanten Entwicklungsaufträgen mit Superpowers oder einer Übergabe
+an Planung, Review oder andere Arbeitsbereiche lies die
+[Phasenübergabe](references/superpowers.md) vor dem Entwurf oder der
+Übergabe. Bleibe in der laufenden Phase und nutze bereits geklärte Angaben.
 
 Bei einem ausdrücklichen Datenschutzprüfauftrag beginnt `privacy-audit`
 lesend. Übernimm nach dem Audit nur ausdrücklich beauftragte Korrekturen.
