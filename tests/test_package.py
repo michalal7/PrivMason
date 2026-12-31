@@ -170,3 +170,26 @@ class Package(unittest.TestCase):
         self.assertTrue(((audit / report).parent / finding).is_file(), f"Missing {finding}")
         for term in ("Umfang", "Umgebung", "Quellen", "Auslassungen", "Nachprüfung"):
             self.assertRegex(template, rf"\b{term}\b")
+
+    def test_feedback(self):
+        feedback = S / "privacy-feedback"
+        entry = feedback / "SKILL.md"
+        self.assertTrue(entry.is_file(), "Missing privacy-feedback/SKILL.md")
+        skill = read(entry)
+        self.assertTrue(skill.startswith("---\n"))
+        frontmatter, separator, _ = skill[4:].partition("\n---\n")
+        self.assertTrue(separator, "Missing end of feedback frontmatter")
+        self.assertIn("name: privacy-feedback", frontmatter.splitlines())
+        self.assertRegex(frontmatter, r"(?m)^description: +\S")
+
+        links = skill_links(skill)
+        issue = "references/issue.md"
+        for rel in ("../privacy-by-design/references/limitations.md",
+                    "../privacy-by-design/references/memory.md", issue):
+            self.assertIn(rel, links)
+            self.assertTrue((feedback / rel).is_file(), f"Missing {rel}")
+        self.assertCountEqual(
+            table_labels(read(feedback / issue), "Feld"),
+            ["Titel", "Lücke", "Szenario", "Erwartung", "Grenze",
+             "Reproduktion", "Abnahmekriterium"],
+        )
