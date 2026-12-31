@@ -25,7 +25,7 @@ Look for `privmason@privmason-local` with the status `installed, enabled`. Open 
 
 > We're adding a chatbot to a German support portal. An external AI service would receive entire chats, which may contain health information. We haven't confirmed how the provider handles that data. What can we build today, and what needs to happen before we send real messages?
 
-The agent should continue with the interface, synthetic messages and deletion tests. It should pause the transfer of real conversations, explain the risk and identify the evidence or safeguards needed to resume.
+The agent should recommend continuing with the interface, synthetic messages and deletion tests. It should explain why sending real conversations must wait and what evidence or safeguards would allow the transfer.
 
 ## Choose a skill
 
