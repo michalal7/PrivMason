@@ -2,33 +2,50 @@
 
 **Build privacy in, one change at a time.**
 
-PrivMason is an open-source plugin for AI coding agents. Its goal is to catch privacy risks while developers can still change the design.
+PrivMason is an open-source plugin for local Codex sessions. It helps developers identify privacy risks in a proposed change, decide which work can continue and test the safeguards they choose.
 
-**Project status** · The design and implementation plan for v0.1 are approved. There is no installable release yet.
+## Try it locally
 
-## What a review should look like
+You'll need Git and a Codex CLI with plugin support. If you already have a checkout, open its root directory and skip the clone step.
 
-Imagine asking a coding agent to send support chats to an external AI service. Some chats may contain health information, and the team has yet to confirm whether the provider can process it.
+```sh
+git clone https://github.com/michalal7/PrivMason.git
+cd PrivMason
+```
 
-With PrivMason, the agent should keep building the interface, exercise the integration with synthetic messages and test deletion. It should pause the transfer of real chats, explain the risk and identify what would allow work to resume. One option is to switch to an approved local service and verify which fields leave the application.
+Register the local catalog, install PrivMason and check its status. Keep the checkout in place so Codex can find the catalog.
 
-## Planned for v0.1
+```sh
+codex plugin marketplace add .
+codex plugin add privmason@privmason-local
+codex plugin list --marketplace privmason-local
+```
 
-| Skill | Purpose |
+Look for `privmason@privmason-local` with the status `installed, enabled`. Open a new Codex session in a test project and select `privacy-by-design` explicitly using the `$` picker. Try this example with synthetic data.
+
+> We're adding a chatbot to a German support portal. An external AI service would receive entire chats, which may contain health information. We haven't confirmed how the provider handles that data. What can we build today, and what needs to happen before we send real messages?
+
+The agent should continue with the interface, synthetic messages and deletion tests. It should pause the transfer of real conversations, explain the risk and identify the evidence or safeguards needed to resume.
+
+## Choose a skill
+
+| Skill | When to use it |
 | --- | --- |
-| `privacy-by-design` | Map data flows, identify relevant jurisdictions and turn safeguards into testable design decisions. |
-| `privacy-audit` | Review existing software, distinguish evidence from assumptions and flag gaps in coverage. |
-| `privacy-feedback` | Draft a sanitized issue for a missing capability. Publishing requires separate approval. |
+| `privacy-by-design` | Plan or implement a change involving personal data or device access. Map data flows and turn safeguards into tests. |
+| `privacy-audit` | Review a specification, diff or component in read-only mode. Separate evidence from assumptions and unverified areas. |
+| `privacy-feedback` | Draft a sanitized issue for a missing PrivMason capability. Publishing requires separate approval. |
 
-The first version targets local Codex sessions, with optional Superpowers integration. It starts with Germany and applicable EU rules, including cross-border data flows. Where the product is used, where it is hosted and who can access the data are separate questions.
+PrivMason focuses on Germany and applicable EU rules, including cross-border data flows. Where the product is used, where data is hosted and who can access it are separate questions. Responses default to German. You can request another language.
 
-PrivMason will provide technical guidance. Its skills cannot enforce a runtime block, certify compliance or replace legal advice.
+All three skills work without Superpowers. If you use it, PrivMason can carry approved requirements into planning and review. See the [usage guide](plugins/privmason/README.md) for examples, optional project rules and limits.
+
+PrivMason provides technical guidance. It cannot enforce runtime controls, certify compliance or replace legal advice.
 
 ## Contributing
 
-Have a case the plugin should handle? Open an issue with a synthetic example, the action you expect the agent to pause and the work it should continue. For a harmless change, explain why the agent should proceed without interrupting you.
+Have a case the plugin should handle? Describe it with a synthetic example, the action you expect the agent to pause and the work it should continue. For a harmless change, explain why the agent should proceed without interrupting you.
 
-Keep customer data, credentials, private source code and raw logs out of public issues and pull requests. Review the staged diff before committing. Ignore rules alone cannot keep confidential information out of Git.
+Keep customer data, credentials, private source code and raw logs out of prompts, public issues and pull requests. Review the staged diff before committing. See [Contributing](CONTRIBUTING.md) for local checks and review steps.
 
 ## License
 
